@@ -1,0 +1,56 @@
+import { Component } from '@angular/core';
+import { Product } from '../Models/product';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { ProductService } from '../services/product.service';
+import { RoutedProductComponent } from './routed-product.component';
+import { ProductApiService } from '../services/product-api.service';
+
+@Component({
+  selector: 'app-routed-update',
+  standalone: true,
+  imports: [RoutedProductComponent,RouterLink],
+  templateUrl: './routed-update.component.html',
+  styleUrl: './routed-update.component.css'
+})
+export class RoutedUpdateComponent {
+  productList:Product[]=[];
+model:Product= new Product(101,'Sample Product',0,0,false,1);
+   isReadOnly:boolean=false;
+constructor(
+   private activeRoute:ActivatedRoute,
+    private router:Router,
+    private service:ProductService,
+    private apiService:ProductApiService
+  ){
+
+  }
+
+  ngOnInit(){
+    let id=this.activeRoute.snapshot.params['id'];
+  //  this.model=this.service.getById(parseInt(id))!;
+    
+this.apiService.getProductById(parseInt(id))
+.subscribe(
+      (response)=>
+        this.model=response,
+      (err)=> console.error(err),
+       
+      ()=>console.log('GetByProductId() Done')
+      
+    );
+}
+onSubmit(obj:Product){
+  this.apiService.updateProduct(obj)
+    .subscribe((response)=>{
+      console.log(response);
+      if(response==true)
+        this.router.navigate(['/routed/list'])
+    },
+  (err)=>console.log(err),
+()=>console.log('done')
+);
+  
+}
+  
+}
+

@@ -1,0 +1,19 @@
+<div class="container">
+    <div class="card shadow m-auto w-75 mt-5">
+        <div class="card-header d-flex">
+            <h3 class ="flex-grow-1">Add new list</h3>
+            <!-- <a [routerLink]="['/routed/list']" class="btn btn-outline-warning">Update</a> -->
+            <a [routerLink]="['/routed/list']" class="btn btn-outline-secondary">Back To List</a>
+        </div>
+        <div class="card-body">
+            <app-routed-product
+                [isReadOnly]="false"
+                [model]="model"
+                (submitChanges)="onSubmit($event.model)">
+            </app-routed-product>
+                
+           
+           
+        </div>
+    </div>
+</div>
